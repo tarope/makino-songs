@@ -126,7 +126,8 @@ h1 small{display:block;font-size:.46em;color:var(--h1s);margin-top:4px}
 [data-look="anniv"] .m-kusu,[data-look="anniv"] .goldline{display:block}
 
 /* sections */
-.orig,.rec{position:relative;z-index:3}
+.orig,.rec,.newsec{position:relative;z-index:3}
+.newsec{padding-block:10px 4px}
 .orig{padding-block:6px 4px}
 .orig-head{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--f-cute);font-size:20px;color:var(--a2t);margin:4px 0 10px}
 .orig-head span{font-family:var(--f-ui);font-size:12px;color:var(--muted)}
@@ -384,6 +385,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding-block:0 10px;
  <div class="tiles" id="tiles"></div>
 </section>
 
+<section class="newsec wrap" id="newSec" hidden aria-labelledby="newH">
+ <div class="orig-head" id="newH">NEW <span id="newN"></span></div>
+ <div class="tiles" id="newTiles"></div>
+</section>
+
 <section class="rec wrap" id="recSec" hidden aria-label="季節・イベントのおすすめ">
  <div id="recBox"></div>
 </section>
@@ -530,7 +536,7 @@ async function loadSheet(){
 build(SONGS);
 let filter='';
 const recSec=document.getElementById('recSec'),recBox=document.getElementById('recBox'),recBtns=document.getElementById('recBtns');
-const qi=document.getElementById('q'),list=document.getElementById('list'),tiles=document.getElementById('tiles'),origSec=document.getElementById('origSec');
+const qi=document.getElementById('q'),list=document.getElementById('list'),tiles=document.getElementById('tiles'),origSec=document.getElementById('origSec'),newSec=document.getElementById('newSec'),newTiles=document.getElementById('newTiles');
 recSec.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.acc')&&!qi.value.trim()&&!filter.startsWith('__rec:')){d.open?openAcc.add(d.dataset.tag):openAcc.delete(d.dataset.tag)}},true);
 function hl(text,q){if(!q)return esc(text);const ch=[...text];let joined='',map=[];ch.forEach((c,i)=>{const n=norm(c);for(const _ of n)map.push(i);joined+=n});const k=joined.indexOf(q);if(k<0)return esc(text);const s=map[k],e=map[k+q.length-1];return esc(ch.slice(0,s).join(''))+'<mark>'+esc(ch.slice(s,e+1).join(''))+'</mark>'+esc(ch.slice(e+1).join(''))}
 // ▼ あいまい検索：かな⇔ローマ字を相互に照合（「あ」→ aiko、「kimi」→ きみのソファー）
@@ -555,6 +561,11 @@ function render(){
  const o=(by['オリジナル']||[]).filter(t=>!q||hit(t,q,qr)||(TREAD[t]&&hit(TREAD[t],q,qr))||'おりじなる'.includes(q));
  origSec.hidden=!showOrig||!o.length;
  tiles.innerHTML=o.map(t=>`<button class="tile" type="button" data-t="${esc(t)}" data-a="オリジナル">${brk(hl(t,q))}${NEWS.has('オリジナル\u0000'+t)?'<i class="new">NEW</i>':''}</button>`).join('');
+ // NEW（シートの下＝新しく追加した曲から順に）
+ const nl=filter?[]:SONGS.filter(([t,a])=>NEWS.has(a+'\u0000'+t)&&songHit(t,a)).reverse();
+ newSec.hidden=!nl.length;
+ document.getElementById('newN').textContent=nl.length+'曲';
+ newTiles.innerHTML=nl.map(([t,a])=>`<button class="gift" type="button" data-t="${esc(t)}" data-a="${esc(a)}"><span class="gt">${brk(hl(t,q))}</span><span class="ga">${esc(a)}</span></button>`).join('');
  // season / event picks
  const isRec=filter.startsWith('__rec:');
  if(isRec&&!BLOCKS.some(b=>b.tag===filter.slice(6)))filter='';
@@ -572,7 +583,7 @@ function render(){
   if(!items.length)continue;
   html+=`<section class="group"><h2>${hl(a,aHit?q:'')}<span>${items.length}曲</span></h2><ul>`+items.map(t=>{const r=RECMAP.get(a+'\u0000'+t);return `<li><button class="song" type="button" data-t="${esc(t)}" data-a="${esc(a)}"><span class="t">${hl(t,aHit?'':q)}${r?`<i class="xm" title="${esc(r)}におすすめ">${EMO[r]||'✨'}</i>`:''}${NEWS.has(a+'\u0000'+t)?'<i class="new">NEW</i>':''}</span><span class="r">リクエスト</span></button></li>`}).join('')+'</ul></section>';
  }
- list.innerHTML=html||(origSec.hidden&&recSec.hidden?'<p class="empty">見つからなかったよ🥺<br>ひらがな・カタカナ・英語をかえて試してみてね</p>':'');
+ list.innerHTML=html||(origSec.hidden&&recSec.hidden&&newSec.hidden?'<p class="empty">見つからなかったよ🥺<br>ひらがな・カタカナ・英語をかえて試してみてね</p>':'');
  const act=document.getElementById('active');act.hidden=!filter;document.getElementById('clear').textContent=(filter==='オリジナル'?'オリジナルSONG':filter.startsWith('__rec:')?filter.slice(6)+'におすすめ':filter)+'  ✕';
  document.querySelectorAll('.art').forEach(b=>b.classList.toggle('on',b.dataset.a===filter));
 }
