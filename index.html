@@ -131,12 +131,12 @@ h1 small{display:block;font-size:.46em;color:var(--h1s);margin-top:4px}
 [data-look="anniv"] .m-kusu,[data-look="anniv"] .goldline{display:block}
 
 /* butterfly event (Gothic) */
-[data-look="butterfly"] .m-bfly,[data-look="butterfly"] .m-trophy{display:block}
+[data-look="butterfly"] .m-bfly{display:block}
 [data-look="butterfly"] h1{font-weight:800;text-shadow:0 2px 0 rgba(43,15,74,.35),0 0 14px rgba(255,255,255,.35)}
 [data-look="butterfly"] header{padding-bottom:14px}
 [data-look="butterfly"] header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:radial-gradient(circle at 10px 4px,rgba(255,255,255,.55) 0 1.6px,transparent 2px) 0 0/20px 14px repeat-x,radial-gradient(circle at 10px 0,var(--lace) 0 8.5px,transparent 9px) 0 0/20px 14px repeat-x,linear-gradient(var(--lace),var(--lace)) 0 0/100% 3px no-repeat,var(--bg)}
 [data-look="butterfly"] header::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 30%,rgba(255,255,255,.9) 0 1px,transparent 2px),radial-gradient(circle at 78% 18%,rgba(255,255,255,.8) 0 1.2px,transparent 2px),radial-gradient(circle at 60% 70%,rgba(255,255,255,.7) 0 1px,transparent 2px),radial-gradient(circle at 30% 80%,rgba(255,255,255,.8) 0 1px,transparent 2px),radial-gradient(circle at 90% 60%,rgba(255,255,255,.8) 0 1.3px,transparent 2px);pointer-events:none}
-.m-bfly{width:72px}.m-trophy{width:60px}
+.m-bfly{width:72px}.m-bfly2{animation-delay:-1.4s}
 .fx .bf{background-repeat:no-repeat;background-size:contain}
 @media (prefers-reduced-motion:no-preference){.m-bfly .wl{animation:flapL .9s ease-in-out infinite alternate;transform-origin:50px 50px}.m-bfly .wr{animation:flapR .9s ease-in-out infinite alternate;transform-origin:50px 50px}.fx .bf{animation:fall linear infinite,flut .5s ease-in-out infinite alternate}}
 @keyframes flapL{to{transform:scaleX(.72) skewY(4deg)}}
@@ -332,22 +332,28 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding-block:0 10px;
    <h1>まきのたん<small>うたえる曲リスト</small></h1>
    <div class="count"><b id="total">0</b> 曲 ／ <b id="artists">0</b> アーティスト</div>
   </div>
-  <svg class="m m-trophy m-bob" viewBox="0 -4 80 100" aria-hidden="true">
-   <defs><linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#c99a2e"/><stop offset=".45" stop-color="#ffe9a3"/><stop offset="1" stop-color="#d2a23a"/></linearGradient></defs>
-   <g stroke="#8a6512" stroke-width="2" stroke-linejoin="round">
-    <path d="M24 10 L25 -1 L32 5 L40 -3 L48 5 L55 -1 L56 10 Z" fill="url(#gold)"/>
-    <path d="M18 22 C5 22 5 42 22 44 M62 22 C75 22 75 42 58 44" fill="none" stroke="url(#gold)" stroke-width="5"/>
-    <path d="M17 14 H63 V30 C63 46 53 56 40 56 C27 56 17 46 17 30 Z" fill="url(#gold)"/>
-    <rect x="35" y="56" width="10" height="9" fill="url(#gold)"/>
-    <rect x="27" y="64" width="26" height="7" rx="1.5" fill="url(#gold)"/>
-    <rect x="20" y="71" width="40" height="20" rx="2" fill="#6a2bc9" stroke="#3d1680"/>
+  <svg class="m m-bfly m-bfly2 m-bob" viewBox="0 0 100 96" aria-hidden="true">
+   <defs>
+    <radialGradient id="bfg3" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f3eaff"/><stop offset=".45" stop-color="#c3a2f7"/><stop offset="1" stop-color="#7a4fc4"/></radialGradient>
+    <radialGradient id="bfg4" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#f6efff"/><stop offset=".5" stop-color="#d2b8fa"/><stop offset="1" stop-color="#8a5fd2"/></radialGradient>
+   </defs>
+   <g class="wl" stroke="#2b0f4a" stroke-width="2" stroke-linejoin="round">
+    <path d="M48 46 C38 18 16 6 7 14 C-1 22 8 42 46 50 Z" fill="url(#bfg3)"/>
+    <path d="M47 53 C30 52 14 62 18 76 C22 88 40 80 48 58 Z" fill="url(#bfg4)"/>
+    <path d="M44 46 C34 32 22 22 14 20 M44 48 C30 42 18 38 10 32 M45 55 C34 60 26 66 22 74" fill="none" stroke="#e9ddff" stroke-width="1" opacity=".7"/>
    </g>
-   <rect x="30" y="76" width="20" height="9" rx="1" fill="#f2cf74"/>
-   <circle cx="40" cy="5" r="2.6" fill="#8f55ea"/><circle cx="30" cy="7" r="1.5" fill="#8f55ea"/><circle cx="50" cy="7" r="1.5" fill="#8f55ea"/>
-   <path d="M25 20 Q27 36 33 44" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
-   <ellipse cx="33" cy="32" rx="2.2" ry="2.8" fill="#3a2a10"/><ellipse cx="47" cy="32" rx="2.2" ry="2.8" fill="#3a2a10"/>
-   <ellipse cx="28.5" cy="37" rx="3" ry="1.8" fill="#ff9fb3" opacity=".85"/><ellipse cx="51.5" cy="37" rx="3" ry="1.8" fill="#ff9fb3" opacity=".85"/>
-   <path d="M37 37 Q40 40 43 37" fill="none" stroke="#3a2a10" stroke-width="1.6" stroke-linecap="round"/>
+   <g class="wr" stroke="#2b0f4a" stroke-width="2" stroke-linejoin="round">
+    <path d="M52 46 C62 18 84 6 93 14 C101 22 92 42 54 50 Z" fill="url(#bfg3)"/>
+    <path d="M53 53 C70 52 86 62 82 76 C78 88 60 80 52 58 Z" fill="url(#bfg4)"/>
+    <path d="M56 46 C66 32 78 22 86 20 M56 48 C70 42 82 38 90 32 M55 55 C66 60 74 66 78 74" fill="none" stroke="#e9ddff" stroke-width="1" opacity=".7"/>
+   </g>
+   <circle cx="20" cy="22" r="2" fill="#fff" opacity=".9"/><circle cx="80" cy="22" r="2" fill="#fff" opacity=".9"/><circle cx="26" cy="70" r="1.6" fill="#fff" opacity=".8"/><circle cx="74" cy="70" r="1.6" fill="#fff" opacity=".8"/>
+   <path d="M49 34 Q44 22 38 18 M51 34 Q56 22 62 18" fill="none" stroke="#2b0f4a" stroke-width="1.8" stroke-linecap="round"/>
+   <circle cx="38" cy="18" r="2" fill="#2b0f4a"/><circle cx="62" cy="18" r="2" fill="#2b0f4a"/>
+   <ellipse cx="50" cy="54" rx="5" ry="20" fill="#3a1670" stroke="#2b0f4a" stroke-width="2"/>
+   <circle cx="50" cy="40" r="6.5" fill="#4a1d94" stroke="#2b0f4a" stroke-width="2"/>
+   <circle cx="48" cy="39.5" r="1.3" fill="#fff"/><circle cx="52.5" cy="39.5" r="1.3" fill="#fff"/>
+   <path d="M50 48 l1.4 3 3.2.4-2.4 2.1.7 3.2-2.9-1.6-2.9 1.6.7-3.2-2.4-2.1 3.2-.4z" fill="#ffe08a" stroke="#c99a00" stroke-width=".8"/>
   </svg>
   <svg class="m m-candy" viewBox="0 0 90 60" aria-hidden="true">
    <defs><clipPath id="cb"><ellipse cx="45" cy="30" rx="22" ry="17"/></clipPath></defs>
